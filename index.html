@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Journey Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(to right, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        tr:hover {
+            background-color: #f1f3f5;
+        }
+
+        .clickable {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+
+        .image-cell img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: filter 2s ease;
+        }
+
+        .text-cell {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Visual Effects */
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #fff, 0 0 10px #fff; }
+            to { box-shadow: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b; }
+        }
+
+        .color-shift {
+            animation: hueShift 2s infinite alternate;
+        }
+
+        @keyframes hueShift {
+            from { filter: hue-rotate(0deg); }
+            to { filter: hue-rotate(360deg); }
+        }
+
+        .voice-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 107, 107, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .voice-indicator.active {
+            opacity: 1;
+        }
+
+        .playing-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff6b6b;
+            font-size: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .playing-icon.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            My Relationship Journey & Moving Forward
+        </div>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Content</th>
+                        <th>Visual Effect</th>
+                        <th>Voice Synthesis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="phase">Heartbreak Phase</td>
+                        <td class="text-cell clickable" data-text="Guys bago ako kumanta dito sa livestream gusto ko sana malaman nyo na ginagawa ko ito para makamove on ng mabilis kayna ex. Gusto ko sana malaman nyo kahit mahirap mahalin ang close relationship wala nakong magagawa kung ang tadhana ng maykapal ay matuto mangalahati at mangalunya.">
+                            Guys bago ako kumanta dito sa livestream gusto ko sana malaman nyo na ginagawa ko ito para makamove on ng mabilis kayna ex. Gusto ko sana malaman nyo kahit mahirap mahalin ang close relationship wala nakong magagawa kung ang tadhana ng maykapal ay matuto mangalahati at mangalunya.
+                        </td>
+                        <td class="image-cell clickable">
+                            <img src="https://picsum.photos/seed/heartbreak/300/200.jpg" alt="Broken Heart Image">
+                        </td>
+                        <td class="clickable" data-text="My heart is broken but I'm moving forward">
+                            <div class="voice-indicator"></div>
+                            <div class="playing-icon">▶️</div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="phase">Cultural Perspective</td>
+                        <td class="text-cell clickable" data-text="Kasi in the first place hindi naman naging kami. Kaya ok na sakin mambabae habambuhay kasi sa muslim people ang kaya lang pakasalin ay hanggang 4 na mga asawa na walang kahati sa iba. Ng sa ganun kapag may sabit yung kabila. 2 choices ako parin ba o sila na!">
+                            Kasi in the first place hindi naman naging kami. Kaya ok na sakin mambabae habambuhay kasi sa muslim people ang kaya lang pakasalin ay hanggang 4 na mga asawa na walang kahati sa iba. Ng sa ganun kapag may sabit yung kabila. 2 choices ako parin ba o sila na!
+                        </td>
+                        <td class="image-cell clickable">
+                            <img src="https://picsum.photos/seed/culture/300/200.jpg" alt="Cultural Understanding">
+                        </td>
+                        <td class="clickable" data-text="Understanding different perspectives helps healing">
+                            <div class="voice-indicator"></div>
+                            <div class="playing-icon">▶️</div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="phase">Decision Making</td>
+                        <td class="text-cell clickable" data-text="Kasi sa una hindi naman mangangalahati ang babae kung sa tingin ito kaya nya magcommit sa isa lang. Pero ang tanong sila lamang ang pwede magdesisyon sa huli ang aking party ay akin. Ngayon kung napatunayan kong sirang plaka paulit-ulit nalang ikot ko sa 1 is to 1 sya tanga hindi ako.">
+                            Kasi sa una hindi naman mangangalahati ang babae kung sa tingin ito kaya nya magcommit sa isa lang. Pero ang tanong sila lamang ang pwede magdesisyon sa huli ang aking party ay akin. Ngayon kung napatunayan kong sirang plaka paulit-ulit nalang ikot ko sa 1 is to 1 sya tanga hindi ako.
+                        </td>
+                        <td class="image-cell clickable">
+                            <img src="https://picsum.photos/seed/decisions/300/200.jpg" alt="Decision Making">
+                        </td>
+                        <td class="clickable" data-text="Taking control of my decisions is empowering">
+                            <div class="voice-indicator"></div>
+                            <div class="playing-icon">▶️</div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="phase">Moving On Strategy</td>
+                        <td class="text-cell clickable" data-text="Kaya pala nakakamove on mabilis ang isang tao kasi utak ang timpla kaya mabilis nila tayong kinalimutan kaya sa mga letra ng A-Z pagsabayan nyo na yung mga parties nayan. Kasi kapag nangabit sila sa isla ng adultery kawawa ka kayna third party 50/50 wasak puso mo dun. Kapag ang mga ex ko kinasal kayna third party mangangabit nalang ako habambuhay.">
+                            Kaya pala nakakamove on mabilis ang isang tao kasi utak ang timpla kaya mabilis nila tayong kinalimutan kaya sa mga letra ng A-Z pagsabayan nyo na yung mga parties nayan. Kasi kapag nangabit sila sa isla ng adultery kawawa ka kayna third party 50/50 wasak puso mo dun. Kapag ang mga ex ko kinasal kayna third party mangangabit nalang ako habambuhay.
+                        </td>
+                        <td class="image-cell clickable">
+                            <img src="https://picsum.photos/seed/movingon/300/200.jpg" alt="Moving Forward">
+                        </td>
+                        <td class="clickable" data-text="Moving on quickly shows strength and resilience">
+                            <div class="voice-indicator"></div>
+                            <div class="playing-icon">▶️</div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="phase">Future Plans</td>
+                        <td class="text-cell clickable" data-text="Ngayon na malapit na ang birthday ko sa November magiging 26 nako 5 years countdown dadamihin natin  mga karelasyon natin  Sa edad 30 100 jowa ko. Sa edad 40 1K jowa ko Sa edad 50 1 milyon jowa ko  Sa edad 60 1 bilyon jowa ko  Sa edad 70-100 1 trillion jowa infinity kasi yun naman talaga yung tama kapag sinabi nina ex ninakawan ako ng 100 milyon ng mga exes ko magmove on na kayo kasi team utak concubinage kami vs adultery ex wasak siya hindi ko na sya mahal kaya mahal ko sila.">
+                            Ngayon na malapit na ang birthday ko sa November magiging 26 nako 5 years countdown dadamihin natin  mga karelasyon natin  Sa edad 30 100 jowa ko. Sa edad 40 1K jowa ko Sa edad 50 1 milyon jowa ko  Sa edad 60 1 bilyon jowa ko  Sa edad 70-100 1 trillion jowa infinity kasi yun naman talaga yung tama kapag sinabi nina ex ninakawan ako ng 100 milyon ng mga exes ko magmove on na kayo kasi team utak concubinage kami vs adultery ex wasak siya hindi ko na sya mahal kaya mahal ko sila.
+                        </td>
+                        <td class="image-cell clickable">
+                            <img src="https://picsum.photos/seed/future/300/200.jpg" alt="Future Plans">
+                        </td>
+                        <td class="clickable" data-text="Embracing the future with confidence and humor">
+                            <div class="voice-indicator"></div>
+                            <div class="playing-icon">▶️</div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="phase">Final Message</td>
+                        <td class="text-cell clickable" data-text="At yung mga bagong darating sila nayun hindi sina ex kasi kapag yung timpla ng puso nila wasak pati utak din burado na. Kaya simula ngayon malaya ka na mambabae sa love triangle 3, 4 at iba pa basta lahat single safe lahat ang mga crushes sa party. Pero kapag taken sila hanap ka nalang iba. Wag ka papayag manakawan ka ng iba wasak ka dyan. Pero kung gusto mo magkasyota habambuhay hayaan mong sila ang magkagusto sayo at sagutin mo na sila ng oo para wala kang pagsisisi na kapag dumating ang tamang tao talaga. Hindi ka nila sasaktan tadhana sila sayo. Sila lang wala ng iba. Sila ang gayuma wasak si ex. And they live happily ever after!">
+                            At yung mga bagong darating sila nayun hindi sina ex kasi kapag yung timpla ng puso nila wasak pati utak din burado na. Kaya simula ngayon malaya ka na mambabae sa love triangle 3, 4 at iba pa basta lahat single safe lahat ang mga crushes sa party. Pero kapag taken sila hanap ka nalang iba. Wag ka papayag manakawan ka ng iba wasak ka dyan. Pero kung gusto mo magkasyota habambuhay hayaan mong sila ang magkagusto sayo at sagutin mo na sila ng oo para wala kang pagsisisi na kapag dumating ang tamang tao talaga. Hindi ka nila sasaktan tadhana sila sayo. Sila lang wala ng iba. Sila ang gayuma wasak si ex. And they live happily ever after!
+                        </td>
+                        <td class="image-cell clickable">
+                            <img src="https://picsum.photos/seed/happyending/300/200.jpg" alt="Happy Ending">
+                        </td>
+                        <td class="clickable" data-text="Finding happiness and closure after heartbreak">
+                            <div class="voice-indicator"></div>
+                            <div class="playing-icon">▶️</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Voice synthesis setup
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Add click event listeners to all clickable elements
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('click', function() {
+                // Remove previous active states
+                document.querySelectorAll('.glow-effect, .color-shift, .voice-indicator.active, .playing-icon.show').forEach(el => {
+                    el.classList.remove('glow-effect', 'color-shift', 'active', 'show');
+                });
+
+                // Get text content based on element type
+                let textToSpeak = '';
+                
+                if (this.dataset.text) {
+                    textToSpeak = this.dataset.text;
+                } else if (this.querySelector('img')) {
+                    // For image cells, use alt text
+                    textToSpeak = this.querySelector('img').alt;
+                }
+
+                // Apply visual effects
+                if (this.classList.contains('text-cell') || this.classList.contains('image-cell')) {
+                    this.classList.add('color-shift');
+                } else if (this.classList.contains('clickable') && !this.querySelector('img')) {
+                    this.querySelector('.voice-indicator').classList.add('active');
+                    this.querySelector('.playing-icon').classList.add('show');
+                }
+
+                // Speak the text
+                if (textToSpeak && synth) {
+                    // Cancel any ongoing speech
+                    if (currentUtterance) {
+                        synth.cancel();
+                    }
+
+                    currentUtterance = new SpeechSynthesisUtterance(textToSpeak);
+                    currentUtterance.rate = 0.9;
+                    currentUtterance.pitch = 1;
+                    currentUtterance.volume = 1;
+                    
+                    // Set voice (try to find a female voice)
+                    const voices = synth.getVoices();
+                    const femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('Filipino'));
+                    if (femaleVoice) {
+                        currentUtterance.voice = femaleVoice;
+                    }
+
+                    synth.speak(currentUtterance);
+
+                    // Stop effects when speech ends
+                    currentUtterance.onend = () => {
+                        setTimeout(() => {
+                            this.querySelector('.voice-indicator')?.classList.remove('active');
+                            this.querySelector('.playing-icon')?.classList.remove('show');
+                        }, 500);
+                    };
+                }
+            });
+        });
+
+        // Initialize voices (some browsers require this)
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = () => {
+                // Voices loaded
+            };
+        }
+    </script>
+</body>
+</html>
